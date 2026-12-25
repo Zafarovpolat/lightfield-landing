@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+gen/tree-*.json
+gen/shot-*.png
+gen/warm-*.png
+.DS_Store

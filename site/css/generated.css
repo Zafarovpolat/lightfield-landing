@@ -1,0 +1,35 @@
+
+@font-face{font-family:untitledSans;src:url(../assets/fonts/untitled_sans_regular-s.p.1vrs5ijjhln3s.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:untitledSans;src:url(../assets/fonts/untitled_sans_regular_italic-s.p.03qw0lpn--z69.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:untitledSans Fallback;src:local(Arial);ascent-override:95.3%;descent-override:23.49%;line-gap-override:0%;size-adjust:105.15%}
+@font-face{font-family:"DM Mono";src:url(../assets/fonts/0d3323de857e1fce-s.p.048ctm9k7u_u3.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(../assets/fonts/86fd170c8543a779-s.p.2_s53-223o24o.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Mono Fallback";src:local(Arial);ascent-override:73.71%;descent-override:23.03%;line-gap-override:0%;size-adjust:134.59%}
+@font-face{font-family:Inter;src:url(../assets/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter Fallback";src:local(Arial);ascent-override:90.44%;descent-override:22.52%;line-gap-override:0%;size-adjust:107.12%}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f5f5f5;overflow-x:hidden}
+.snapwrap{display:none}
+.hdrwrap{display:none;position:fixed;left:0;top:0;right:0;height:0;pointer-events:none;z-index:60}
+.snap img{max-width:none}
+.snap svg{display:block}
+.snap a{color:inherit;text-decoration:none}
+.snap button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+.snap ul,.snap ol{list-style:none;margin:0;padding:0}
+.snap h1,.snap h2,.snap h3,.snap h4,.snap p{margin:0;font-weight:400}
+.snap .pe{pointer-events:none}
+::selection{background:rgba(128,191,255,.35)}
+@media (min-width: 1025px){.snapwrap[data-bp='desktop']{display:block}}
+@media (min-width: 1025px){.hdrwrap[data-bp='desktop']{display:block}}
+@media (min-width: 1025px){.snapwrap[data-bp='desktop'] .snap{zoom:min(1,calc(100vw / 1440))}}
+@media (min-width: 1025px){.hdrwrap[data-bp='desktop'] .hdr{zoom:min(1,calc(100vw / 1440))}}
+@media (min-width: 768px) and (max-width: 1024px){.snapwrap[data-bp='tablet']{display:block}}
+@media (min-width: 768px) and (max-width: 1024px){.hdrwrap[data-bp='tablet']{display:block}}
+@media (min-width: 768px) and (max-width: 1024px){.snapwrap[data-bp='tablet'] .snap{zoom:min(1,calc(100vw / 1024))}}
+@media (min-width: 768px) and (max-width: 1024px){.hdrwrap[data-bp='tablet'] .hdr{zoom:min(1,calc(100vw / 1024))}}
+@media (max-width: 767px){.snapwrap[data-bp='mobile']{display:block}}
+@media (max-width: 767px){.hdrwrap[data-bp='mobile']{display:block}}
+@media (max-width: 767px){.snapwrap[data-bp='mobile'] .snap{zoom:min(1,calc(100vw / 390))}}
+@media (max-width: 767px){.hdrwrap[data-bp='mobile'] .hdr{zoom:min(1,calc(100vw / 390))}}
