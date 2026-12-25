@@ -106,8 +106,10 @@ JS = r"""
     const o = {
       id: ++uid,
       tag: tag.toLowerCase(),
-      x: +(r.left - parentRect.left).toFixed(2),
-      y: +(r.top - parentRect.top).toFixed(2),
+      // fixed/sticky boxes are laid out against the viewport, not the page,
+      // so their page coordinates are simply their viewport coordinates
+      x: +((cs.position === 'fixed' || cs.position === 'sticky') ? r.left : (r.left - parentRect.left)).toFixed(2),
+      y: +((cs.position === 'fixed' || cs.position === 'sticky') ? r.top : (r.top - parentRect.top)).toFixed(2),
       w: +r.width.toFixed(2),
       h: +r.height.toFixed(2),
       s: {}, kids: []
@@ -167,9 +169,14 @@ JS = r"""
 
 SCROLL_JS = """async () => {
   const h = document.body.scrollHeight;
-  for (let y = 0; y < h; y += 400) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); }
-  window.scrollTo(0, 0); await new Promise(r => setTimeout(r, 900));
-  await new Promise(r => setTimeout(r, 600));
+  // slow pass so every scroll-reveal animation actually runs to completion.
+  // stay at the bottom: scrolling back to the top re-arms the reveal observers
+  // and would fade whole sections out again before the tree is measured.
+  for (let y = 0; y < h; y += 300) {
+    window.scrollTo(0, y);
+    await new Promise(r => setTimeout(r, 220));
+  }
+  await new Promise(r => setTimeout(r, 1500));
 }"""
 
 

@@ -88,6 +88,8 @@ class Gen:
             if k in ("position", "display"):
                 continue
             parts.append(f"{kebab(k)}:{fix_urls(v)}")
+        if node.get("tag") in ("a", "button", "input", "select", "textarea"):
+            parts.append("pointer-events:auto")
         return ";".join(parts)
 
     INLINE_PROPS = ("fontFamily", "fontSize", "fontWeight", "fontStyle", "lineHeight",
@@ -242,7 +244,7 @@ class Gen:
         )
         return (
             f'<div class="hdr" style="position:absolute;left:0;top:0;'
-            f'width:{self.w}px;height:{h["y"]+h["h"]:.4f}px;pointer-events:none">'
+            f'width:{self.w}px;height:{h["y"]+h["h"]:.4f}px">'
             f'<div style="{sa(st)}">{"".join(inner)}</div></div>'
         )
 
@@ -265,10 +267,11 @@ def main():
         else:
             q = f"@media (min-width: {lo}px) and (max-width: {hi}px)"
         css.append(f"{q}{{.snapwrap[data-bp='{name}']{{display:block}}}}")
-        css.append(f"{q}{{.hdrwrap[data-bp='{name}']{{display:block}}}}")
+
         css.append(
             f"{q}{{.snapwrap[data-bp='{name}'] .snap{{zoom:min(1,calc(100vw / {W}))}}}}"
         )
+        css.append(f"{q}{{.hdrwrap[data-bp='{name}']{{display:flex}}}}")
         css.append(
             f"{q}{{.hdrwrap[data-bp='{name}'] .hdr{{zoom:min(1,calc(100vw / {W}))}}}}"
         )
@@ -287,7 +290,9 @@ def main():
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#f5f5f5;overflow-x:hidden}
 .snapwrap{display:none}
-.hdrwrap{display:none;position:fixed;left:0;top:0;right:0;height:0;pointer-events:none;z-index:60}
+.hdrwrap{display:none;position:fixed;left:0;top:0;width:100vw;height:0;pointer-events:none;z-index:60}
+.hdrwrap[data-bp]{justify-content:center}
+
 .snap img{max-width:none}
 .snap svg{display:block}
 .snap a{color:inherit;text-decoration:none}
