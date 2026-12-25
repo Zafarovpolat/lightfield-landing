@@ -87,6 +87,15 @@ class Gen:
                 continue
             if k in ("position", "display"):
                 continue
+            # a wrapper parked at opacity 0 while its children are visible is a
+            # scroll-reveal container: the static rebuild must show it outright
+            if k == "opacity" and node.get("tag") in ("div", "section", "article", "main", "ul", "li"):
+                try:
+                    hidden = float(v) == 0
+                except (TypeError, ValueError):
+                    hidden = False
+                if hidden and any(kk.get("s", {}).get("opacity") != "0" for kk in (node.get("kids") or [])):
+                    continue
             parts.append(f"{kebab(k)}:{fix_urls(v)}")
         if node.get("tag") in ("a", "button", "input", "select", "textarea"):
             parts.append("pointer-events:auto")

@@ -108,8 +108,10 @@ JS = r"""
       tag: tag.toLowerCase(),
       // fixed/sticky boxes are laid out against the viewport, not the page,
       // so their page coordinates are simply their viewport coordinates
-      x: +((cs.position === 'fixed' || cs.position === 'sticky') ? r.left : (r.left - parentRect.left)).toFixed(2),
-      y: +((cs.position === 'fixed' || cs.position === 'sticky') ? r.top : (r.top - parentRect.top)).toFixed(2),
+      // only `fixed` boxes are laid out against the viewport; `sticky` still
+      // participates in normal flow and must keep page coordinates
+      x: +((cs.position === 'fixed') ? r.left : (r.left - parentRect.left)).toFixed(2),
+      y: +((cs.position === 'fixed') ? r.top : (r.top - parentRect.top)).toFixed(2),
       w: +r.width.toFixed(2),
       h: +r.height.toFixed(2),
       s: {}, kids: []
@@ -176,7 +178,36 @@ SCROLL_JS = """async () => {
     window.scrollTo(0, y);
     await new Promise(r => setTimeout(r, 220));
   }
-  await new Promise(r => setTimeout(r, 1500));
+  // back to the top so scroll-driven transforms (parallax hero) are neutral
+  window.scrollTo(0, 0);
+  await new Promise(r => setTimeout(r, 2500));
+  // settle reveal animations that only animate opacity -- leave anything that
+  // moves or scales alone, finishing those would distort the measured layout
+  try {
+    document.getAnimations().forEach(a => {
+      try {
+        const frames = a.effect && a.effect.getKeyframes ? a.effect.getKeyframes() : [];
+        if (!frames.length) return;
+        const props = new Set();
+        frames.forEach(f => Object.keys(f).forEach(k => props.add(k)));
+        const onlyOpacity = [...props].every(p => p === 'opacity' || p === 'offset' || p === 'easing' || p === 'composite');
+        if (onlyOpacity) a.finish();
+      } catch (e) {}
+    });
+  } catch (e) {}
+  await new Promise(r => setTimeout(r, 500));
+  // elements kept at opacity 0 by a reveal transition would vanish from the
+  // static rebuild; pin the animated ones to fully visible
+  document.querySelectorAll('*').forEach(el => {
+    try {
+      const cs = getComputedStyle(el);
+      if (parseFloat(cs.opacity) < 0.02 &&
+          (cs.animationName !== 'none' || cs.transitionProperty.indexOf('opacity') >= 0)) {
+        el.style.opacity = '1';
+      }
+    } catch (e) {}
+  });
+  await new Promise(r => setTimeout(r, 400));
 }"""
 
 
